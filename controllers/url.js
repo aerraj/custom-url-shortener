@@ -1,4 +1,4 @@
-const shortid = require('shortid');
+const { randomBytes } = require('node:crypto');
 
 const URL = require('../models/url');
 
@@ -7,7 +7,7 @@ async function handleGenerateNewShortUrl(req, res) {
 
     const body = req.body
     if (!body.url) res.status(400).json({ status: "URL is required" })
-    const shortId = shortid();
+    const shortId = randomBytes(8).toString('base64url');
 
     await URL.create({
         shortId: shortId,
